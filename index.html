@@ -1,49 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#101923">
-  <title>ZEY: INFINITE LIFE</title>
-  <link rel="stylesheet" href="./style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1722"><title>ZEY: INFINITE LIFE</title><link rel="stylesheet" href="./style.css">
 </head>
-<body>
-  <div id="game">
-    <div id="hud">
-      <div class="brand">ZEY <span>INFINITE LIFE</span></div>
-      <div id="player-label">Preparing your world…</div>
-      <div id="mission">Explore the city</div>
-      <div id="status">Loading 3D city…</div>
-    </div>
-    <div id="crosshair" aria-hidden="true"></div>
-    <div id="controls">
-      <div id="move-zone" aria-label="Movement joystick">
-        <div id="joy-ring"><div id="joy-knob"></div></div>
-      </div>
-      <div id="look-hint">DRAG TO LOOK</div>
-      <div id="action-buttons">
-        <button id="jump" type="button">JUMP</button>
-        <button id="sprint" type="button">SPRINT</button>
-      </div>
-    </div>
-    <div id="start-screen">
-      <div class="panel">
-        <div class="eyebrow">A NEW LIFE. A BIGGER WORLD.</div>
-        <h1>ZEY <span>INFINITE LIFE</span></h1>
-        <p class="intro">Welcome to your city. Create your character and explore.</p>
-        <label for="player-name">YOUR NAME</label>
-        <input id="player-name" maxlength="18" value="Zey" autocomplete="off">
-        <label>CHARACTER</label>
-        <div class="choices">
-          <button class="choice selected" data-gender="male" type="button">MALE</button>
-          <button class="choice" data-gender="female" type="button">FEMALE</button>
-        </div>
-        <button id="start" class="primary" type="button">ENTER THE CITY</button>
-        <small>Prototype build · Internet connection required</small>
-      </div>
-    </div>
-    <div id="loading" class="loading">Building your world…</div>
-  </div>
-  <script type="module" src="./game.js"></script>
-</body>
-</html>
+<body><main id="game">
+  <section id="hud">
+    <div class="brand">ZEY <small>INFINITE LIFE</small></div>
+    <div id="player-label">NOVARA CITY</div>
+    <div id="mission">MISSION: Meet Arin at the plaza</div>
+    <div id="status">Loading Novara…</div>
+    <div class="hud-actions"><button id="map-btn">MAP</button><button id="bag-btn">BAG</button><button id="settings-btn">SETTINGS</button></div>
+    <div id="money">$ 100</div>
+  </section>
+  <div id="crosshair">+</div>
+  <section id="controls">
+    <div id="move-zone"><div id="joy-ring"><div id="joy-knob"></div></div></div>
+    <div id="look-hint">DRAG RIGHT SIDE TO LOOK</div>
+    <div id="action-buttons"><button id="interact">INTERACT</button><button id="jump">JUMP</button><button id="sprint">SPRINT</button></div>
+  </section>
+  <section id="dialogue" class="modal hidden"><div class="panel"><div class="eyebrow" id="speaker">NOVARA</div><h2 id="dialogue-title">Hello</h2><p id="dialogue-text"></p><button id="dialogue-next" class="primary">CONTINUE</button></div></section>
+  <section id="map-panel" class="modal hidden"><div class="panel"><button class="close" data-close="map-panel">×</button><div class="eyebrow">NOVARA CITY</div><h2>City Map</h2><div id="map-art"><span class="map-road r1"></span><span class="map-road r2"></span><b class="pin plaza">PLAZA</b><b class="pin home">HOME</b><b class="pin tower">RELAY</b><b class="pin player-pin">YOU</b></div><p>Explore the plaza, your home, and the old relay tower.</p></div></section>
+  <section id="bag-panel" class="modal hidden"><div class="panel"><button class="close" data-close="bag-panel">×</button><div class="eyebrow">YOUR BELONGINGS</div><h2>Inventory</h2><p id="inventory-list">Signal notes × 0</p><p>Credits: <b id="bag-money">$100</b></p></div></section>
+  <section id="settings-panel" class="modal hidden"><div class="panel"><button class="close" data-close="settings-panel">×</button><div class="eyebrow">PREFERENCES</div><h2>Settings</h2><label class="toggle"><input id="sound-toggle" type="checkbox" checked> Sound effects</label><label class="toggle">Weather <select id="weather-select"><option value="clear">Clear</option><option value="cloud">Cloudy</option><option value="rain">Rain</option></select></label><label class="toggle">Graphics <select id="quality-select"><option value="high">High</option><option value="low">Performance</option></select></label><button id="save-btn" class="primary">SAVE GAME</button><button id="reset-btn" class="secondary">RESET SAVE</button></div></section>
+  <section id="start-screen"><div class="panel start-panel"><div class="eyebrow">A NEW LIFE. A BIGGER WORLD.</div><h1>ZEY <span>INFINITE LIFE</span></h1><p class="intro">Welcome to Novara. Your story begins here.</p><label for="player-name">YOUR NAME</label><input id="player-name" maxlength="18" value="Zey" autocomplete="off"><label>CHARACTER</label><div class="choices"><button class="choice selected" data-gender="male">MALE</button><button class="choice" data-gender="female">FEMALE</button></div><label for="outfit-color">OUTFIT COLOUR</label><input id="outfit-color" type="color" value="#2675a5"><label for="skin-color">SKIN TONE</label><input id="skin-color" type="color" value="#bd8668"><button id="start" class="primary">ENTER THE CITY</button><small>First Release · Save is stored on this device · Internet required for 3D engine</small></div></section>
+  <div id="toast"></div>
+</main><script type="module" src="./game.js"></script></body></html>
