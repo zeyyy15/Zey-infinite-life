@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101827">
+  <title>ZEY: INFINITE LIFE — Prototype 0.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud">
+    <div class="brand">ZEY <span>INFINITE LIFE</span></div>
+    <div id="status">Prototype 0.1 · Explore the city</div>
+    <div id="objective">Walk to the glowing blue marker.</div>
+  </div>
+
+  <section id="start-screen" class="panel">
+    <div class="panel-card">
+      <p class="eyebrow">PLAYABLE 3D PROTOTYPE · 0.1</p>
+      <h1>ZEY: INFINITE LIFE</h1>
+      <p class="muted">Create your character and explore a small test city.</p>
+      <label for="player-name">Character name</label>
+      <input id="player-name" maxlength="16" value="Zey" autocomplete="off">
+      <label>Choose character</label>
+      <div class="choices">
+        <button class="choice selected" data-gender="male">Male</button>
+        <button class="choice" data-gender="female">Female</button>
+      </div>
+      <p class="muted small">This first prototype uses a simple 3D placeholder character. Detailed customization comes later.</p>
+      <button id="start-btn" class="primary">ENTER THE CITY</button>
+      <p id="load-note" class="small muted">Loading 3D engine…</p>
+    </div>
+  </section>
+
+  <div id="touch-ui" class="hidden">
+    <div id="stick-zone"><div id="stick-knob"></div></div>
+    <div class="right-controls">
+      <button id="jump-btn" class="round">JUMP</button>
+      <button id="sprint-btn" class="round">SPRINT</button>
+    </div>
+  </div>
+
+  <div id="desktop-help">WASD / Arrow keys: move · Shift: sprint · Space: jump · Drag: rotate camera</div>
+  <div id="toast"></div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
