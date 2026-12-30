@@ -2,47 +2,48 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#101827">
-  <title>ZEY: INFINITE LIFE — Prototype 0.1</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101923">
+  <title>ZEY: INFINITE LIFE</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div id="hud">
-    <div class="brand">ZEY <span>INFINITE LIFE</span></div>
-    <div id="status">Prototype 0.1 · Explore the city</div>
-    <div id="objective">Walk to the glowing blue marker.</div>
-  </div>
-
-  <section id="start-screen" class="panel">
-    <div class="panel-card">
-      <p class="eyebrow">PLAYABLE 3D PROTOTYPE · 0.1</p>
-      <h1>ZEY: INFINITE LIFE</h1>
-      <p class="muted">Create your character and explore a small test city.</p>
-      <label for="player-name">Character name</label>
-      <input id="player-name" maxlength="16" value="Zey" autocomplete="off">
-      <label>Choose character</label>
-      <div class="choices">
-        <button class="choice selected" data-gender="male">Male</button>
-        <button class="choice" data-gender="female">Female</button>
+  <div id="game">
+    <div id="hud">
+      <div class="brand">ZEY <span>INFINITE LIFE</span></div>
+      <div id="player-label">Preparing your world…</div>
+      <div id="mission">Explore the city</div>
+      <div id="status">Loading 3D city…</div>
+    </div>
+    <div id="crosshair" aria-hidden="true"></div>
+    <div id="controls">
+      <div id="move-zone" aria-label="Movement joystick">
+        <div id="joy-ring"><div id="joy-knob"></div></div>
       </div>
-      <p class="muted small">This first prototype uses a simple 3D placeholder character. Detailed customization comes later.</p>
-      <button id="start-btn" class="primary">ENTER THE CITY</button>
-      <p id="load-note" class="small muted">Loading 3D engine…</p>
+      <div id="look-hint">DRAG TO LOOK</div>
+      <div id="action-buttons">
+        <button id="jump" type="button">JUMP</button>
+        <button id="sprint" type="button">SPRINT</button>
+      </div>
     </div>
-  </section>
-
-  <div id="touch-ui" class="hidden">
-    <div id="stick-zone"><div id="stick-knob"></div></div>
-    <div class="right-controls">
-      <button id="jump-btn" class="round">JUMP</button>
-      <button id="sprint-btn" class="round">SPRINT</button>
+    <div id="start-screen">
+      <div class="panel">
+        <div class="eyebrow">A NEW LIFE. A BIGGER WORLD.</div>
+        <h1>ZEY <span>INFINITE LIFE</span></h1>
+        <p class="intro">Welcome to your city. Create your character and explore.</p>
+        <label for="player-name">YOUR NAME</label>
+        <input id="player-name" maxlength="18" value="Zey" autocomplete="off">
+        <label>CHARACTER</label>
+        <div class="choices">
+          <button class="choice selected" data-gender="male" type="button">MALE</button>
+          <button class="choice" data-gender="female" type="button">FEMALE</button>
+        </div>
+        <button id="start" class="primary" type="button">ENTER THE CITY</button>
+        <small>Prototype build · Internet connection required</small>
+      </div>
     </div>
+    <div id="loading" class="loading">Building your world…</div>
   </div>
-
-  <div id="desktop-help">WASD / Arrow keys: move · Shift: sprint · Space: jump · Drag: rotate camera</div>
-  <div id="toast"></div>
-
-  <script type="module" src="game.js"></script>
+  <script type="module" src="./game.js"></script>
 </body>
 </html>
